@@ -1,0 +1,73 @@
+{
+  "name": "demo2",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/demo2/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/demo2",
+        "index": "apps/demo2/src/index.html",
+        "baseHref": "/",
+        "main": "apps/demo2/src/main.tsx",
+        "tsConfig": "apps/demo2/tsconfig.app.json",
+        "assets": ["apps/demo2/src/favicon.ico", "apps/demo2/src/assets"],
+        "styles": ["apps/demo2/src/styles.css"],
+        "scripts": [],
+        "webpackConfig": "apps/demo2/webpack.config.js"
+      },
+      "configurations": {
+        "development": {
+          "extractLicenses": false,
+          "optimization": false,
+          "sourceMap": true,
+          "vendorChunk": true
+        },
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/demo2/src/environments/environment.ts",
+              "with": "apps/demo2/src/environments/environment.prod.ts"
+            }
+          ],
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": true,
+          "vendorChunk": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/webpack:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "demo2:build",
+        "hmr": true
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "demo2:build:development"
+        },
+        "production": {
+          "buildTarget": "demo2:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "demo2:build",
+        "spa": true
+      }
+    }
+  }
+}
